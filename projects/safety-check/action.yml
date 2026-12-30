@@ -1,0 +1,12 @@
+name: 15-Minute Safety Check
+description: Checks your files for leaked keys, personal data, unsafe settings and licence problems.
+author: Kayle McCarthy
+inputs:
+  folder: { description: Folder to check, default: "." }
+  owner: { description: "Your name, so that your own copyright notices are not listed", default: "" }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: { FOLDER: "${{ inputs.folder }}", OWNER: "${{ inputs.owner }}" }
+      run: python3 "$GITHUB_ACTION_PATH/safety_check.py" "$FOLDER" --owner "$OWNER"

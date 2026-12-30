@@ -1,0 +1,23 @@
+name: Safety check
+# Tests the app, then uses it on this repository, including old commits. It changes nothing.
+on:
+  pull_request:
+  push: { branches: [main] }
+  schedule: [{ cron: "23 5 * * 1" }]   # 07:23 on Mondays in South Africa
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy: { fail-fast: false, matrix: { python: ["3.9", "3.13"] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: python3 -m unittest test_safety_check
+        working-directory: projects/safety-check
+      - run: python3 projects/safety-check/safety_check.py . --history --owner "Kayle McCarthy"
+      - uses: ./projects/safety-check
+        with: { owner: "Kayle McCarthy" }
