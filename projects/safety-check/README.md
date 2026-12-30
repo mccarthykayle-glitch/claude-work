@@ -17,7 +17,7 @@ It reads text and code files, and looks inside Word, Excel, PowerPoint and ZIP f
 
 You need Python 3.10 or newer. There is nothing to install.
 
-1. Download `safety_check.py` from the [latest release](https://github.com/mccarthykayle-glitch/claude-work/releases).
+1. Open [safety_check.py](https://github.com/mccarthykayle-glitch/claude-work/blob/main/projects/safety-check/safety_check.py) and press **Download raw file**. To get everything, [download the ZIP](https://github.com/mccarthykayle-glitch/claude-work/archive/refs/heads/main.zip).
 2. Run it on your folder:
 
 ```sh
@@ -45,9 +45,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: mccarthykayle-glitch/claude-work/projects/safety-check@safety-check-v0.1.0
+      - uses: mccarthykayle-glitch/claude-work/projects/safety-check@92cec663408e2f39259bae8427aadd1556321f3b  # version 0.1.0
         with: { owner: "Your Name" }
 ```
+
+The long code after `@` fixes the exact version, so later changes here cannot change your checks without you knowing.
 
 ### When it is wrong
 
