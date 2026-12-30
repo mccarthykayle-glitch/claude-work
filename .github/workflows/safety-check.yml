@@ -10,7 +10,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy: { fail-fast: false, matrix: { python: ["3.9", "3.13"] } }
+    strategy: { fail-fast: false, matrix: { python: ["3.10", "3.15"] } }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }

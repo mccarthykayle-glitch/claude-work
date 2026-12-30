@@ -15,7 +15,7 @@ It reads text and code files, and looks inside Word, Excel, PowerPoint and ZIP f
 
 ## Use it
 
-You need Python 3.9 or newer. There is nothing to install.
+You need Python 3.10 or newer. There is nothing to install.
 
 1. Download `safety_check.py` from the [latest release](https://github.com/mccarthykayle-glitch/claude-work/releases).
 2. Run it on your folder:
